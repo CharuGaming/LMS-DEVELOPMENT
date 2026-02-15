@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar | LMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="background-fluid">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <nav class="navbar glass-panel">
+            <div class="nav-left">
+                <div class="logo">
+                    <div class="logo-icon">L</div>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html"><i data-feather="grid"></i> <span>Dashboard</span></a></li>
+                <li class="active"><a href="calendar.html"><i data-feather="calendar"></i> <span>Calendar</span></a>
+                </li>
+                <li><a href="classes.html"><i data-feather="book-open"></i> <span>Classes</span></a></li>
+                <li><a href="quiz_assignments.html"><i data-feather="clipboard"></i> <span>Quiz & assignments</span></a>
+                </li>
+                <li><a href="chat.html"><i data-feather="message-circle"></i> <span>Chat</span></a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-switch" id="themeToggle" aria-label="Toggle Dark Mode">
+                    <i data-feather="moon"></i>
+                </button>
+                <div class="user-nav-profile">
+                    <img src="https://ui-avatars.com/api/?name=John+Doe&background=333&color=fff" alt="Profile">
+                    <div class="profile-preview">
+                        <img src="https://ui-avatars.com/api/?name=John+Doe&background=333&color=fff"
+                            style="width: 60px; height: 60px; margin-bottom: 5px;" alt="Profile Large">
+                        <h4>John Doe</h4>
+                        <p>Student Account</p>
+                        <div class="preview-actions">
+                            <a href="#" class="preview-btn">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Settings button removed from here because user requested DP, but we can keep it inside action block -->
+                <div class="settings-btn">
+                    <i data-feather="settings"></i>
+                </div>
+            </div>
+        </nav>
+
+        <main class="dashboard glass-panel">
+            <header class="dashboard-header">
+                <div class="header-text">
+                    <h1>Calendar</h1>
+                    <p>Manage your schedule</p>
+                </div>
+            </header>
+            <div class="content-grid" style="display: block;">
+                <div class="glass-card"
+                    style="height: 100%; display: flex; align-items: center; justify-content: center; min-height: 400px;">
+                    <p style="color: var(--text-secondary);">Calendar View Placeholder</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        feather.replace();
+
+        const toggleBtn = document.getElementById('themeToggle');
+        const themeIcon = toggleBtn.querySelector('i');
+        const html = document.documentElement;
+
+        // Check Local Storage
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            html.setAttribute('data-theme', savedTheme);
+            updateIcon(savedTheme);
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+
+        function updateIcon(theme) {
+            if (theme === 'light') {
+                toggleBtn.innerHTML = '<i data-feather="sun"></i>';
+            } else {
+                toggleBtn.innerHTML = '<i data-feather="moon"></i>';
+            }
+            feather.replace();
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Dashboard | Premium Glass</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Fluid Background Animation -->
+    <div class="background-fluid">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="app-container">
+
+        <!-- Top Navigation Bar -->
+        <nav class="navbar glass-panel">
+            <div class="nav-left">
+                <div class="logo">
+                    <div class="logo-icon">L</div>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li class="active"><a href="index.html"><i data-feather="grid"></i> <span>Dashboard</span></a></li>
+                <li><a href="calendar.html"><i data-feather="calendar"></i> <span>Calendar</span></a></li>
+                <li><a href="classes.html"><i data-feather="book-open"></i> <span>Classes</span></a></li>
+                <li><a href="quiz_assignments.html"><i data-feather="clipboard"></i> <span>Quiz & assignments</span></a>
+                </li>
+                <li><a href="chat.html"><i data-feather="message-circle"></i> <span>Chat</span></a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-switch" id="themeToggle" aria-label="Toggle Dark Mode">
+                    <i data-feather="moon"></i>
+                </button>
+                <div class="user-nav-profile">
+                    <img src="https://ui-avatars.com/api/?name=John+Doe&background=333&color=fff" alt="Profile">
+                    <div class="profile-preview">
+                        <img src="https://ui-avatars.com/api/?name=John+Doe&background=333&color=fff"
+                            style="width: 60px; height: 60px; margin-bottom: 5px;" alt="Profile Large">
+                        <h4>John Doe</h4>
+                        <p>Student Account</p>
+                        <div class="preview-actions">
+                            <a href="#" class="preview-btn">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="settings-btn">
+                    <i data-feather="settings"></i>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dashboard glass-panel">
+
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-text">
+                    <h1>Welcome back, John <span class="wave">👋</span></h1>
+                    <p>What will you learn today?</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-bar glass-input">
+                        <i data-feather="search"></i>
+                        <input type="text" placeholder="Search courses...">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Quick Stats -->
+            <section class="stats-row">
+                <div class="stat-card glass-card">
+                    <div class="icon-box red"><i data-feather="book-open"></i></div>
+                    <div class="stat-info">
+                        <h3>Ongoing</h3>
+                        <p>5 Courses</p>
+                    </div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="icon-box white"><i data-feather="clipboard"></i></div>
+                    <div class="stat-info">
+                        <h3>Assignments</h3>
+                        <p>2 Due Soon</p>
+                    </div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="icon-box white"><i data-feather="clock"></i></div>
+                    <div class="stat-info">
+                        <h3>Schedule</h3>
+                        <p>3 Upcoming</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Grid: Courses & Sidebar -->
+            <div class="content-grid">
+
+                <!-- Courses Section -->
+                <section class="courses-section">
+                    <div class="section-header">
+                        <h2>My Courses</h2>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+
+                    <div class="courses-grid">
+                        <!-- Course Card 1 -->
+                        <div class="course-card glass-card">
+                            <div class="card-image gradient-1">
+                                <i data-feather="layout"></i>
+                            </div>
+                            <div class="card-details">
+                                <h3>UI/UX Design</h3>
+                                <p>60% Complete</p>
+                                <div class="progress-bar">
+                                    <div class="fill" style="width: 60%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Course Card 2 -->
+                        <div class="course-card glass-card">
+                            <div class="card-image gradient-2">
+                                <i data-feather="code"></i>
+                            </div>
+                            <div class="card-details">
+                                <h3>Web Development</h3>
+                                <p>45% Complete</p>
+                                <div class="progress-bar">
+                                    <div class="fill" style="width: 45%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Course Card 3 -->
+                        <div class="course-card glass-card">
+                            <div class="card-image gradient-3">
+                                <i data-feather="trending-up"></i>
+                            </div>
+                            <div class="card-details">
+                                <h3>Digital Marketing</h3>
+                                <p>80% Complete</p>
+                                <div class="progress-bar">
+                                    <div class="fill" style="width: 80%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right Aside: Upcoming & Schedule -->
+                <aside class="dashboard-aside">
+
+                    <div class="aside-card glass-card">
+                        <h3>Upcoming Assignments</h3>
+                        <ul class="task-list">
+                            <li>
+                                <div class="task-icon"><i data-feather="pen-tool"></i></div>
+                                <div class="task-info">
+                                    <h4>Design System Update</h4>
+                                    <span>Due Apr 23</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="task-icon"><i data-feather="terminal"></i></div>
+                                <div class="task-info">
+                                    <h4>JavaScript Project</h4>
+                                    <span>Due Apr 27</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="aside-card glass-card">
+                        <h3>Today's Schedule</h3>
+                        <ul class="time-list">
+                            <li>
+                                <span class="time">10:00 AM</span>
+                                <span class="event">UI/UX Design Class</span>
+                            </li>
+                            <li>
+                                <span class="time">01:00 PM</span>
+                                <span class="event">Team Meeting</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </aside>
+            </div>
+
+            <!-- New section for courses populated by app.js -->
+            <section class="dashboard-grid" id="course-list">
+                <!-- Courses will be populated here by app.js -->
+                <div class="loading-spinner">Loading courses...</div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        feather.replace();
+
+        const toggleBtn = document.getElementById('themeToggle');
+        const themeIcon = toggleBtn.querySelector('i');
+        const html = document.documentElement;
+
+        // Check Local Storage
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            html.setAttribute('data-theme', savedTheme);
+            updateIcon(savedTheme);
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+
+        function updateIcon(theme) {
+            if (theme === 'light') {
+                toggleBtn.innerHTML = '<i data-feather="sun"></i>';
+            } else {
+                toggleBtn.innerHTML = '<i data-feather="moon"></i>';
+            }
+            feather.replace();
+        }
+    </script>
+</body>
+
+</html>

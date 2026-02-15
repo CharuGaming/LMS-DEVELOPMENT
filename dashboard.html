@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Server Manager</title>
+    <style>
+        :root {
+            --bg-color: #f5f5f7;
+            --text-color: #1d1d1f;
+            --card-bg: #ffffff;
+            --accent-green: #34c759;
+            --accent-red: #ff3b30;
+            --font-stack: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-stack);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .dashboard {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ccc;
+            margin-right: 8px;
+            transition: background 0.3s;
+        }
+
+        .status-text {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .running .status-indicator {
+            background: var(--accent-green);
+            box-shadow: 0 0 10px var(--accent-green);
+        }
+
+        .running .status-text {
+            color: var(--accent-green);
+        }
+
+        .stopped .status-indicator {
+            background: var(--accent-red);
+        }
+
+        .stopped .status-text {
+            color: var(--accent-red);
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        button {
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        .btn-start {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .btn-stop {
+            background: var(--accent-red);
+            color: white;
+        }
+
+        .btn-refresh {
+            background: #e5e5ea;
+            color: black;
+        }
+
+        .logs {
+            background: #1c1c1e;
+            color: #29ff70;
+            font-family: 'Menlo', 'Monaco', monospace;
+            font-size: 12px;
+            text-align: left;
+            padding: 15px;
+            border-radius: 12px;
+            height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard">
+        <h1>LMS Server Control</h1>
+
+        <div id="statusDisplay" class="stopped">
+            <span class="status-indicator"></span>
+            <span id="statusText" class="status-text">STOPPED</span>
+        </div>
+
+        <div class="controls">
+            <button class="btn-start" onclick="controlServer('start')">Start Server</button>
+            <button class="btn-stop" onclick="controlServer('stop')">Stop Server</button>
+            <button class="btn-refresh" onclick="fetchLogs()">Refresh Logs</button>
+        </div>
+
+        <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 20px;">
+            <a href="http://localhost:5173/login" target="_blank" style="text-decoration: none;">
+                <button style="background: #007aff; color: white; display: flex; align-items: center; gap: 6px;">
+                    🔑 Open Login
+                </button>
+            </a>
+            <a href="http://localhost:5173/" target="_blank" style="text-decoration: none;">
+                <button style="background: #5856d6; color: white; display: flex; align-items: center; gap: 6px;">
+                    🖥️ Open App
+                </button>
+            </a>
+        </div>
+
+        <div class="logs" id="logContainer">
+            Checking connection...
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000';
+        const logContainer = document.getElementById('logContainer');
+        const statusDisplay = document.getElementById('statusDisplay');
+        const statusText = document.getElementById('statusText');
+
+        async function controlServer(action) {
+            try {
+                await fetch(`${API_URL}/${action}`);
+                setTimeout(updateStatus, 1000);
+            } catch (err) {
+                console.error(err);
+                alert('Connection to Launcher failed');
+            }
+        }
+
+        async function updateStatus() {
+            try {
+                const res = await fetch(`${API_URL}/status`);
+                const data = await res.json();
+
+                if (data.status === 'running') {
+                    statusDisplay.className = 'running';
+                    statusText.innerText = 'RUNNING';
+                } else {
+                    statusDisplay.className = 'stopped';
+                    statusText.innerText = 'STOPPED';
+                }
+            } catch (err) {
+                statusText.innerText = 'DISCONNECTED';
+            }
+        }
+
+        async function fetchLogs() {
+            try {
+                const res = await fetch(`${API_URL}/logs`);
+                const data = await res.json();
+
+                logContainer.innerText = data.logs.join('\n');
+                logContainer.scrollTop = logContainer.scrollHeight;
+            } catch (err) {
+                console.error('Failed to fetch logs');
+            }
+        }
+
+        // Auto-refresh
+        setInterval(updateStatus, 2000);
+        setInterval(fetchLogs, 2000);
+        updateStatus();
+    </script>
+
+</body>
+
+</html>
